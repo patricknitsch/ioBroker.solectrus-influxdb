@@ -17,6 +17,7 @@
 13. [Debugging](#13-debugging)
 14. [Benachrichtigungen](#14-benachrichtigungen)
 15. [Backup](#15-backup)
+16. [MCP und Agenten-Hilfe](#16-mcp-und-agenten-hilfe)
 
 ---
 
@@ -645,3 +646,20 @@ Wie bei ioBroker.backitup können Backups zusätzlich auf einem WebDAV-Server (z
 Mit **Verbindung testen** lassen sich die Einstellungen prüfen. Jedes mit **Backup jetzt erstellen** erzeugte Backup wird danach zusätzlich auf den WebDAV-Server hochgeladen. Die dort gespeicherten Backups werden unterhalb der lokalen Backups im Bereich **WebDAV-Backups** angezeigt und können dort wiederhergestellt oder gelöscht werden. Beim Wiederherstellen wird das Backup zunächst in das lokale Backup-Verzeichnis kopiert und dann wie ein lokales Backup wiederhergestellt.
 
 > **Hinweis:** Der Admin-Konfigurationsdialog übernimmt die wiederhergestellten Einstellungen nicht automatisch, solange er geöffnet bleibt (er zeigt nur den Stand, der beim Öffnen geladen wurde). Schließen Sie nach einer Wiederherstellung den Konfigurationsdialog der Instanz und öffnen Sie ihn erneut, um die wiederhergestellten Werte zu sehen.
+
+---
+
+## 16. MCP und Agenten-Hilfe
+
+Der Adapter beantwortet die Nachricht `help` (`common.supportedMessages.help`). Agenten wie
+[pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters) lesen sie mit ihrem Tool
+`adapter_help` und erfahren, wo die Sensorwerte liegen (`sensors.*`, `ds.*`), was die Info- und Buffer-States bedeuten
+und welche Befehle sie nutzen dürfen. Der Befehl liest nur.
+
+```javascript
+sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
+```
+
+Die Antwort enthält den Text `help` und die Liste `commands`: `{ command: 'help', write: false }` und, bei
+aktivierter Formel-Engine, `{ command: 'evalFormulaPreview', write: false }`. Dieser Befehl berechnet eine Formel
+einmal mit übergebenen Werten (`{ expr, vars }`) und ändert nichts.

@@ -45,6 +45,7 @@ const webdavManager = require('./lib/webdavManager');
 const dsStateRegistry = require('./lib/data-solectrus/services/stateRegistry');
 const dsItemManager = require('./lib/data-solectrus/services/itemManager');
 const dsTickRunner = require('./lib/data-solectrus/services/tickRunner');
+const { getAdapterHelp } = require('./lib/help');
 
 const BACKUP_COMMANDS = new Set([
 	'bkpList',
@@ -375,6 +376,14 @@ class SolectrusInfluxdb extends utils.Adapter {
 	onMessage(obj) {
 		try {
 			if (!obj || !obj.command) {
+				return;
+			}
+
+			if (obj.command === 'help') {
+				// description of the instance for agents (common.supportedMessages.help, e.g. pi-agent adapter_help)
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, getAdapterHelp(this.namespace, this.config), obj.callback);
+				}
 				return;
 			}
 
