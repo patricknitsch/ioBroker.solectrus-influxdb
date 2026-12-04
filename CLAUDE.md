@@ -89,6 +89,7 @@ rm -rf admin/custom && npx tsx tasks.ts --3-copy && rm -rf src-admin/build
 | `lib/bufferManager.js` | persistent write buffer |
 | `lib/data-solectrus/` | formula engine (tick runner, evaluator, state machine) |
 | `lib/backupManager.js` | backups of the instance config |
+| `lib/help.js` | answer to the message `help` for agents (MCP) |
 | `src-admin/src/` | admin UI components (TSX) |
 | `io-package.json` | adapter metadata, default config, default sensors |
 

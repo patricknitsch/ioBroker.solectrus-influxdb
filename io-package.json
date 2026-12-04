@@ -143,6 +143,9 @@
     "type": "communication",
     "compact": true,
     "messagebox": true,
+    "supportedMessages": {
+      "help": true
+    },
     "connectionType": "local",
     "dataSource": "push",
     "adminUI": {
