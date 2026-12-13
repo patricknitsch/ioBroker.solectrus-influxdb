@@ -46,6 +46,7 @@ const dsStateRegistry = require('./lib/data-solectrus/services/stateRegistry');
 const dsItemManager = require('./lib/data-solectrus/services/itemManager');
 const dsTickRunner = require('./lib/data-solectrus/services/tickRunner');
 const { getAdapterHelp } = require('./lib/help');
+const stateUsages = require('./lib/stateUsages');
 
 const BACKUP_COMMANDS = new Set([
 	'bkpList',
@@ -383,6 +384,14 @@ class SolectrusInfluxdb extends utils.Adapter {
 				// description of the instance for agents (common.supportedMessages.help, e.g. pi-agent adapter_help)
 				if (obj.callback) {
 					this.sendTo(obj.from, obj.command, getAdapterHelp(this.namespace, this.config), obj.callback);
+				}
+				return;
+			}
+
+			if (obj.command === stateUsages.COMMAND) {
+				// admin >= 8.3.28 / js-controller 8: objects tab "Used in" (common.supportedMessages.stateUsages)
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, stateUsages.collectStateUsages(this, obj.message), obj.callback);
 				}
 				return;
 			}

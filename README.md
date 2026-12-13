@@ -65,6 +65,10 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (patricknitsch) Admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state ("Used in"): sources of sensors and inputs of the formula engine, a click opens the matching settings tab
+* (patricknitsch) InfluxDB connection errors, sensors without updates, implausible values and missing JSON fields are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
+
 ### 2.3.3 (2026-12-10)
 * (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its sensor values, states and commands
 * (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #278)

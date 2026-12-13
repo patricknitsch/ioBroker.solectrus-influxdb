@@ -160,6 +160,17 @@ Fields not present in the JSON are automatically skipped.
 
 Sensors marked as **Internal** are still mirrored under `solectrus-influxdb.X.sensors.*` and remain part of alive/max monitoring, but they are excluded from InfluxDB writes.
 
+### Usage in the objects tab
+
+From **admin 8.3.28 with js-controller 8** the objects tab shows where a state is used (edit object → tab **Used in**, column *Used in* in the object tree). The adapter reports every state it reads:
+
+| Shown as | Access | Click opens |
+|---|---|---|
+| `Sensors › group › sensor name` | reads, triggers on change | tab **Sensors** |
+| `Data-SOLECTRUS › group › item › Source` or `› Inputs / formula` (inputs, `s()`/`v()`/`jp()` of formulas and state-machine rules) | reads | tab **Data Values** |
+
+Disabled sensors and items are shown greyed out. Formula items appear only while the formula engine is enabled.
+
 ### Collect & Flush Architecture
 
 Collect and flush run near-simultaneously without blocking each other:
@@ -581,6 +592,8 @@ The **Notifications** tab is hidden until notifications are enabled. Enable the 
 1. Select the desired trigger events
 2. Configure at least one notification provider
 
+Next to it, **Show in the ioBroker notifications** (on by default) also reveals the tab.
+
 ### Triggers
 
 | Event | Description |
@@ -590,6 +603,17 @@ The **Notifications** tab is hidden until notifications are enabled. Enable the 
 | **Formula alive timeout** | **⚠️** Sent when an input of a formula item with its own alive timeout (not used by an enabled sensor) does not deliver an update within the timeout (only for non-zero values); same option and throttling as for sensors |
 | **Max value exceeded** (`notifyOnMaxValueExceeded`) | **⚠️** Sent when a sensor value exceeds its configured maximum; throttled to at most once per hour per sensor |
 | **JSON field missing** (`notifyOnJsonFieldMissing`) | **⚠️** Sent once per session when a known JSON field (`y`, `clearsky`, `temp`) is completely absent from the source data — indicates the backend does not provide that field (e.g. `clearsky`/`temp` require pvnode). The notification resets if the field reappears. |
+
+### ioBroker notifications
+
+With **Show in the ioBroker notifications** (InfluxDB tab, on by default) the selected triggers also appear in the ioBroker notification system (bell in the admin) – without a provider; the adapter notification-manager can forward them. A problem that lasts is shown once, not with every repeat; it is shown again after it was over.
+
+| ioBroker category | Severity | Triggers |
+|---|---|---|
+| InfluxDB connection | alert | Connection failure (once per outage) and restore |
+| Sensor without update | notify | Sensor / formula alive timeout |
+| Implausible value | notify | Max value exceeded |
+| JSON field missing | notify | JSON field missing |
 
 ### Supported Providers
 
@@ -658,6 +682,7 @@ which commands they may use. The command only reads.
 sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
 ```
 
-The answer contains the text `help` and the list `commands`: `{ command: 'help', write: false }` and, with the
+The answer contains the text `help` and the list `commands`: `{ command: 'help', write: false }`,
+`{ command: 'getStateUsages', write: false }` (the states the adapter reads, see [Usage in the objects tab](#usage-in-the-objects-tab)) and, with the
 formula engine enabled, `{ command: 'evalFormulaPreview', write: false }`. This command computes a formula once
 with given values (`{ expr, vars }`) and changes nothing.

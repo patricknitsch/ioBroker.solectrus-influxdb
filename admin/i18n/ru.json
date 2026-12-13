@@ -370,5 +370,7 @@
     "Forecast Min": "Прогноз мин.",
     "Forecast Max": "Прогноз макс.",
     "INVERTER_POWER_FORECAST_MIN": "INVERTER_POWER_FORECAST_MIN",
-    "INVERTER_POWER_FORECAST_MAX": "INVERTER_POWER_FORECAST_MAX"
+    "INVERTER_POWER_FORECAST_MAX": "INVERTER_POWER_FORECAST_MAX",
+    "systemNotifyEnabledLabel": "Показывать в уведомлениях ioBroker",
+    "systemNotifyEnabledHelp": "Показывает выбранные категории в системе уведомлений ioBroker (колокольчик в админке); адаптер notification-manager может их пересылать. Не зависит от мессенджеров ниже."
 }
