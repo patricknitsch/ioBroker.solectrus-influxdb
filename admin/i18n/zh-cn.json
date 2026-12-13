@@ -370,5 +370,7 @@
     "Forecast Min": "预报最小值",
     "Forecast Max": "预报最大值",
     "INVERTER_POWER_FORECAST_MIN": "INVERTER_POWER_FORECAST_MIN",
-    "INVERTER_POWER_FORECAST_MAX": "INVERTER_POWER_FORECAST_MAX"
+    "INVERTER_POWER_FORECAST_MAX": "INVERTER_POWER_FORECAST_MAX",
+    "systemNotifyEnabledLabel": "在 ioBroker 通知中显示",
+    "systemNotifyEnabledHelp": "在 ioBroker 通知系统（管理界面中的铃铛）中显示所选类别；notification-manager 适配器可以转发它们。与下方的消息服务无关。"
 }

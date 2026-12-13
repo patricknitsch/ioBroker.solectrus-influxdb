@@ -160,6 +160,17 @@ Felder, die im JSON nicht vorhanden sind, werden automatisch übersprungen.
 
 Sensoren mit aktivierter Option **Internal** werden weiterhin unter `solectrus-influxdb.X.sensors.*` gespiegelt und im Alive-/Maximalwert-Monitoring berücksichtigt, aber nicht an InfluxDB geschrieben.
 
+### Verwendung im Objekte-Tab
+
+Ab **Admin 8.3.28 mit js-controller 8** zeigt der Objekte-Tab, wo ein Datenpunkt verwendet wird (Objekt bearbeiten → Reiter **Verwendung**, im Objektbaum die Spalte *Verwendung*). Der Adapter meldet jeden Datenpunkt, den er liest:
+
+| Anzeige | Zugriff | Klick öffnet |
+|---|---|---|
+| `Sensoren › Gruppe › Sensorname` | liest, reagiert auf Änderungen | Tab **Sensoren** |
+| `Data-SOLECTRUS › Gruppe › Datenpunkt › Quelle` bzw. `› Eingänge / Formel` (Eingänge, `s()`/`v()`/`jp()` in Formeln und Regeln der Zustandsmaschine) | liest | Tab **Data Values** |
+
+Deaktivierte Sensoren und Datenpunkte erscheinen ausgegraut. Formel-Datenpunkte erscheinen nur bei aktivierter Formel-Engine.
+
 ### Collect & Flush Architektur
 
 Collect und Flush laufen nahezu gleichzeitig, ohne sich gegenseitig zu blockieren:
@@ -581,6 +592,8 @@ Der Tab **Benachrichtigungen** ist ausgeblendet, bis Benachrichtigungen aktivier
 1. Gewünschte Ereignisse auswählen
 2. Mindestens einen Benachrichtigungsanbieter konfigurieren
 
+Daneben blendet auch **In den ioBroker-Benachrichtigungen anzeigen** (standardmäßig an) den Tab ein.
+
 ### Auslöser
 
 | Ereignis | Beschreibung |
@@ -590,6 +603,17 @@ Der Tab **Benachrichtigungen** ist ausgeblendet, bis Benachrichtigungen aktivier
 | **Formula alive timeout** | **⚠️** Wird gesendet, wenn ein Eingang eines Formel-Datenpunkts mit eigenem Alive-Timeout (kein aktiver Sensor nutzt ihn) innerhalb des Timeouts keine Aktualisierung liefert (nur bei Nicht-Null-Werten); gleiche Option und Drosselung wie beim Sensor |
 | **Max value exceeded** (`notifyOnMaxValueExceeded`) | **⚠️** Wird gesendet, wenn ein Sensor den konfigurierten Maximalwert überschreitet; gedrosselt auf max. 1×/Stunde je Sensor |
 | **JSON-Feld fehlt** (`notifyOnJsonFieldMissing`) | **⚠️** Wird einmalig pro Session gesendet, wenn ein bekanntes JSON-Feld (`y`, `clearsky`, `temp`) vollständig in den Quelldaten fehlt – weist darauf hin, dass das Backend dieses Feld nicht liefert (z.B. erfordern `clearsky`/`temp` pvnode). Die Benachrichtigung wird zurückgesetzt, wenn das Feld wieder erscheint. |
+
+### ioBroker-Benachrichtigungen
+
+Mit **In den ioBroker-Benachrichtigungen anzeigen** (Tab InfluxDB, standardmäßig an) erscheinen die gewählten Auslöser auch im ioBroker-Benachrichtigungssystem (Glocke im Admin) – ohne Anbieter; der Adapter notification-manager kann sie weiterleiten. Ein andauerndes Problem erscheint einmal, nicht bei jeder Wiederholung; nachdem es behoben war, erscheint es erneut.
+
+| ioBroker-Kategorie | Schweregrad | Auslöser |
+|---|---|---|
+| InfluxDB-Verbindung | alert | Verbindungsfehler (einmal je Ausfall) und Wiederherstellung |
+| Sensor ohne Aktualisierung | notify | Sensor- / Formel-Alive-Timeout |
+| Unplausibler Wert | notify | Maximalwert überschritten |
+| JSON-Feld fehlt | notify | JSON-Feld fehlt |
 
 ### Unterstützte Anbieter
 
@@ -660,6 +684,7 @@ und welche Befehle sie nutzen dürfen. Der Befehl liest nur.
 sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
 ```
 
-Die Antwort enthält den Text `help` und die Liste `commands`: `{ command: 'help', write: false }` und, bei
+Die Antwort enthält den Text `help` und die Liste `commands`: `{ command: 'help', write: false }`,
+`{ command: 'getStateUsages', write: false }` (die Datenpunkte, die der Adapter liest, siehe [Verwendung im Objekte-Tab](#verwendung-im-objekte-tab)) und, bei
 aktivierter Formel-Engine, `{ command: 'evalFormulaPreview', write: false }`. Dieser Befehl berechnet eine Formel
 einmal mit übergebenen Werten (`{ expr, vars }`) und ändert nichts.

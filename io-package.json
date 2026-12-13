@@ -144,7 +144,8 @@
     "compact": true,
     "messagebox": true,
     "supportedMessages": {
-      "help": true
+      "help": true,
+      "stateUsages": true
     },
     "connectionType": "local",
     "dataSource": "push",
@@ -179,6 +180,167 @@
       "link": ""
     }
   },
+  "notifications": [
+    {
+      "scope": "solectrus-influxdb",
+      "name": {
+        "en": "SOLECTRUS InfluxDB",
+        "de": "SOLECTRUS InfluxDB",
+        "ru": "SOLECTRUS InfluxDB",
+        "pt": "SOLECTRUS InfluxDB",
+        "nl": "SOLECTRUS InfluxDB",
+        "fr": "SOLECTRUS InfluxDB",
+        "it": "SOLECTRUS InfluxDB",
+        "es": "SOLECTRUS InfluxDB",
+        "pl": "SOLECTRUS InfluxDB",
+        "uk": "SOLECTRUS InfluxDB",
+        "zh-cn": "SOLECTRUS InfluxDB"
+      },
+      "description": {
+        "en": "InfluxDB connection and sensor problems",
+        "de": "InfluxDB-Verbindung und Probleme mit Sensoren",
+        "ru": "Подключение к InfluxDB и проблемы датчиков",
+        "pt": "Ligação ao InfluxDB e problemas de sensores",
+        "nl": "InfluxDB-verbinding en sensorproblemen",
+        "fr": "Connexion InfluxDB et problèmes de capteurs",
+        "it": "Connessione InfluxDB e problemi dei sensori",
+        "es": "Conexión con InfluxDB y problemas de sensores",
+        "pl": "Połączenie z InfluxDB i problemy z czujnikami",
+        "uk": "Підключення до InfluxDB і проблеми датчиків",
+        "zh-cn": "InfluxDB 连接和传感器问题"
+      },
+      "categories": [
+        {
+          "category": "influxConnection",
+          "name": {
+            "en": "InfluxDB connection",
+            "de": "InfluxDB-Verbindung",
+            "ru": "Подключение к InfluxDB",
+            "pt": "Ligação ao InfluxDB",
+            "nl": "InfluxDB-verbinding",
+            "fr": "Connexion InfluxDB",
+            "it": "Connessione InfluxDB",
+            "es": "Conexión con InfluxDB",
+            "pl": "Połączenie z InfluxDB",
+            "uk": "Підключення до InfluxDB",
+            "zh-cn": "InfluxDB 连接"
+          },
+          "description": {
+            "en": "Data cannot be written to InfluxDB, or the connection is restored",
+            "de": "Daten können nicht in InfluxDB geschrieben werden oder die Verbindung ist wiederhergestellt",
+            "ru": "Данные не удаётся записать в InfluxDB, или подключение восстановлено",
+            "pt": "Não é possível escrever dados no InfluxDB, ou a ligação foi restabelecida",
+            "nl": "Gegevens kunnen niet naar InfluxDB worden geschreven of de verbinding is hersteld",
+            "fr": "Les données ne peuvent pas être écrites dans InfluxDB, ou la connexion est rétablie",
+            "it": "Non è possibile scrivere dati in InfluxDB, oppure la connessione è ripristinata",
+            "es": "No se pueden escribir datos en InfluxDB, o la conexión se ha restablecido",
+            "pl": "Nie można zapisać danych w InfluxDB lub połączenie zostało przywrócone",
+            "uk": "Не вдається записати дані в InfluxDB, або підключення відновлено",
+            "zh-cn": "无法向 InfluxDB 写入数据，或连接已恢复"
+          },
+          "severity": "alert",
+          "regex": [],
+          "limit": 10
+        },
+        {
+          "category": "sensorTimeout",
+          "name": {
+            "en": "Sensor without update",
+            "de": "Sensor ohne Aktualisierung",
+            "ru": "Датчик без обновления",
+            "pt": "Sensor sem atualização",
+            "nl": "Sensor zonder update",
+            "fr": "Capteur sans mise à jour",
+            "it": "Sensore senza aggiornamento",
+            "es": "Sensor sin actualización",
+            "pl": "Czujnik bez aktualizacji",
+            "uk": "Датчик без оновлення",
+            "zh-cn": "传感器未更新"
+          },
+          "description": {
+            "en": "A sensor or formula input has not been updated within the alive timeout",
+            "de": "Ein Sensor oder Formeleingang wurde innerhalb des Alive-Timeouts nicht aktualisiert",
+            "ru": "Датчик или вход формулы не обновлялся в пределах тайм-аута",
+            "pt": "Um sensor ou entrada de fórmula não foi atualizado dentro do tempo limite",
+            "nl": "Een sensor of formule-invoer is binnen de alive-time-out niet bijgewerkt",
+            "fr": "Un capteur ou une entrée de formule n'a pas été mis à jour dans le délai",
+            "it": "Un sensore o un ingresso di formula non è stato aggiornato entro il timeout",
+            "es": "Un sensor o una entrada de fórmula no se ha actualizado dentro del tiempo límite",
+            "pl": "Czujnik lub wejście formuły nie zostało zaktualizowane w czasie limitu",
+            "uk": "Датчик або вхід формули не оновлювався в межах тайм-ауту",
+            "zh-cn": "传感器或公式输入在超时时间内未更新"
+          },
+          "severity": "notify",
+          "regex": [],
+          "limit": 10
+        },
+        {
+          "category": "implausibleValue",
+          "name": {
+            "en": "Implausible value",
+            "de": "Unplausibler Wert",
+            "ru": "Неправдоподобное значение",
+            "pt": "Valor implausível",
+            "nl": "Onwaarschijnlijke waarde",
+            "fr": "Valeur invraisemblable",
+            "it": "Valore non plausibile",
+            "es": "Valor inverosímil",
+            "pl": "Niewiarygodna wartość",
+            "uk": "Неправдоподібне значення",
+            "zh-cn": "不合理的值"
+          },
+          "description": {
+            "en": "A sensor delivers a value above its configured maximum",
+            "de": "Ein Sensor liefert einen Wert über seinem eingestellten Maximum",
+            "ru": "Датчик выдаёт значение выше заданного максимума",
+            "pt": "Um sensor fornece um valor acima do máximo configurado",
+            "nl": "Een sensor levert een waarde boven het ingestelde maximum",
+            "fr": "Un capteur fournit une valeur supérieure à son maximum configuré",
+            "it": "Un sensore fornisce un valore superiore al massimo impostato",
+            "es": "Un sensor entrega un valor por encima de su máximo configurado",
+            "pl": "Czujnik podaje wartość powyżej ustawionego maksimum",
+            "uk": "Датчик видає значення вище встановленого максимуму",
+            "zh-cn": "传感器提供的值高于配置的最大值"
+          },
+          "severity": "notify",
+          "regex": [],
+          "limit": 10
+        },
+        {
+          "category": "jsonFieldMissing",
+          "name": {
+            "en": "JSON field missing",
+            "de": "JSON-Feld fehlt",
+            "ru": "Отсутствует поле JSON",
+            "pt": "Campo JSON em falta",
+            "nl": "JSON-veld ontbreekt",
+            "fr": "Champ JSON manquant",
+            "it": "Campo JSON mancante",
+            "es": "Falta un campo JSON",
+            "pl": "Brak pola JSON",
+            "uk": "Відсутнє поле JSON",
+            "zh-cn": "缺少 JSON 字段"
+          },
+          "description": {
+            "en": "An expected field is missing in the data of a JSON sensor",
+            "de": "Ein erwartetes Feld fehlt in den Daten eines JSON-Sensors",
+            "ru": "В данных JSON-датчика отсутствует ожидаемое поле",
+            "pt": "Falta um campo esperado nos dados de um sensor JSON",
+            "nl": "Een verwacht veld ontbreekt in de gegevens van een JSON-sensor",
+            "fr": "Un champ attendu manque dans les données d'un capteur JSON",
+            "it": "Manca un campo previsto nei dati di un sensore JSON",
+            "es": "Falta un campo esperado en los datos de un sensor JSON",
+            "pl": "W danych czujnika JSON brakuje oczekiwanego pola",
+            "uk": "У даних JSON-датчика відсутнє очікуване поле",
+            "zh-cn": "JSON 传感器的数据中缺少预期字段"
+          },
+          "severity": "notify",
+          "regex": [],
+          "limit": 10
+        }
+      ]
+    }
+  ],
   "native": {
     "influxUrl": "http://localhost",
     "influxPort": 8086,
@@ -1087,7 +1249,8 @@
         "field": "value",
         "internal": false
       }
-    ]
+    ],
+    "systemNotifyEnabled": true
   },
   "encryptedNative": [
     "influxToken",

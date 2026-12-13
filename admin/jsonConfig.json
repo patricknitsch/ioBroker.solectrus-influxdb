@@ -190,6 +190,18 @@
 							"lg": 12,
 							"xl": 12
 						},
+						"systemNotifyEnabled": {
+							"type": "checkbox",
+							"label": "systemNotifyEnabledLabel",
+							"help": "systemNotifyEnabledHelp",
+							"default": true,
+							"newLine": true,
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
 						"_influxBackupHint": {
 							"type": "staticText",
 							"text": "influxBackupHint",
@@ -338,7 +350,7 @@
 		"notifications": {
 			"type": "panel",
 			"label": "notificationsTabLabel",
-			"hidden": "!data.notifyEnabled",
+			"hidden": "(!data.notifyEnabled && data.systemNotifyEnabled === false)",
 			"items": {
 				"_notifyHint": {
 					"type": "staticText",
@@ -360,7 +372,7 @@
 					"type": "checkbox",
 					"label": "notifyOnConnectionFailLabel",
 					"default": true,
-					"hidden": "!data.notifyEnabled",
+					"hidden": "(!data.notifyEnabled && data.systemNotifyEnabled === false)",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -374,7 +386,7 @@
 					"help": "notifyConnectionFailDelayHelp",
 					"default": 0,
 					"min": 0,
-					"hidden": "!data.notifyEnabled || !data.notifyOnConnectionFail",
+					"hidden": "(!data.notifyEnabled && data.systemNotifyEnabled === false) || !data.notifyOnConnectionFail",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -386,7 +398,7 @@
 					"type": "checkbox",
 					"label": "notifyOnSensorTimeoutLabel",
 					"default": true,
-					"hidden": "!data.notifyEnabled",
+					"hidden": "(!data.notifyEnabled && data.systemNotifyEnabled === false)",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -398,7 +410,7 @@
 					"type": "checkbox",
 					"label": "notifyOnMaxValueExceededLabel",
 					"default": true,
-					"hidden": "!data.notifyEnabled",
+					"hidden": "(!data.notifyEnabled && data.systemNotifyEnabled === false)",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
@@ -410,7 +422,7 @@
 					"type": "checkbox",
 					"label": "notifyOnJsonFieldMissingLabel",
 					"default": true,
-					"hidden": "!data.notifyEnabled",
+					"hidden": "(!data.notifyEnabled && data.systemNotifyEnabled === false)",
 					"newLine": true,
 					"xs": 12,
 					"sm": 12,
