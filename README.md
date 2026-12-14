@@ -65,7 +65,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.4.0 (2026-12-14)
 * (patricknitsch) Updated the development guidelines for AI agents
 * (patricknitsch) Internal rename of the setting for the selected InfluxDB credential; the existing selection is taken over automatically (refers to #303)
 * (patricknitsch) Admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state ("Used in"): sources of sensors and inputs of the formula engine, a click opens the matching settings tab
@@ -86,10 +86,6 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 * **ADAPTER MEETS ioBroker SECRETS**
 * (patricknitsch) ioBroker secrets (credentials of the Admin settings, Admin 8 and newer) can now be used for the InfluxDB connection: a credential "Login & password" provides URL (login) and token (password)
 * (patricknitsch) The InfluxDB port now has its own field (default 8086); existing settings are taken over automatically
-
-### 2.2.2 (2026-10-19)
-* (patricknitsch) Backups can now also be stored on a WebDAV server (e.g. Nextcloud) and restored from there
-* (patricknitsch) Update Dependencies
 
 **Older changelog entries can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).**
 
