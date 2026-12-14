@@ -43,6 +43,15 @@ CI (`.github/workflows/test-and-release.yml`) runs check-and-lint and the adapte
 
 New behaviour needs a unit test next to the module (`lib/<module>.test.js`).
 
+### Definition of done
+
+- Run the checks above yourself. Do not report success without running them, and report failures honestly.
+- For bigger changes, also run the ioBroker repository checker in the project folder (needs network access):
+
+```bash
+npx @iobroker/repochecker https://github.com/patricknitsch/ioBroker.solectrus-influxdb --local
+```
+
 ## Admin UI build
 
 The custom components of the Sensors, Data Values and Backup tabs are built from `src-admin/` into `admin/custom/` (committed). After a change in `src-admin/src/**`:
@@ -94,6 +103,95 @@ rm -rf admin/custom && npx tsx tasks.ts --3-copy && rm -rf src-admin/build
 | `lib/systemNotification.js` | notifications of the ioBroker notification system (scope in `io-package.json` → `notifications`) |
 | `src-admin/src/` | admin UI components (TSX) |
 | `io-package.json` | adapter metadata, default config, default sensors |
+
+## ioBroker rules
+
+ioBroker changes faster than your training data: where this file contradicts what you remember, this file wins. When you are not sure, read the linked documentation (see [References](#references)) instead of guessing. Keep this file up to date when the project structure changes.
+
+### Never without an explicit request of the user
+
+- Create a release, change the version, edit `common.news`, create git tags or publish to npm. npm versions cannot be reused.
+- Rename the adapter or change `common.name`. The name cannot be changed after the first release.
+- Add the adapter to the ioBroker repositories (latest/stable), post in the forum, or open or comment on issues. Pull requests follow [Git and PRs](#git-and-prs).
+- Weaken checks to make them pass: no new `eslint-disable`, `@ts-ignore` or `any` casts, no skipped tests, no changes of the CI workflow as a workaround. Fix the cause. Existing ones stay unless the task is about them.
+- Commit secrets: no API keys, passwords, tokens or personal data in code, tests, fixtures, logs or commits.
+
+### Names and language
+
+- Code, identifiers, comments, log messages, README and commit messages are in English. Other languages only come from the translation files.
+- Minimum Node.js version is 22 (`engines` in `package.json`). Do not use APIs that are newer.
+- Object IDs: use stable IDs (serial numbers, device IDs), not display names that the user can change. A dot separates hierarchy levels and must not appear inside a part. Clean IDs built from external data with `name.replace(this.FORBIDDEN_CHARS, '_')` and prefer `A-Za-z0-9-_`.
+
+### io-package.json and package.json
+
+- Keep `common.dependencies` (`js-controller`) and `common.globalDependencies` (`admin`) as `>=` versions. Never add `iobroker.js-controller` or `@iobroker/plugin-sentry` as npm dependencies.
+- Every config option needs a default value in `native`. Passwords, tokens and API keys go into **both** `encryptedNative` and `protectedNative`; js-controller decrypts them into `this.config` automatically.
+- Keep `common.connectionType`, `common.dataSource` and `common.tier` correct when the adapter changes.
+- Validate against the [io-package.json schema](https://raw.githubusercontent.com/ioBroker/ioBroker.js-controller/master/schemas/io-package.json).
+
+### Objects and states
+
+- Structure: `device` > `channel` > `state`, `folder` for other grouping. Create the parent objects before their children. A state is always a leaf, never a parent.
+- In new code, create objects with `setObjectNotExistsAsync()` and change parts of them with `extendObjectAsync()`. Do not use `setObject()` on existing objects: it overwrites what the user configured (custom settings, history, names). `createState()`, `createChannel()` and `createDevice()` are deprecated.
+- Every state needs `common.name`, `common.type`, `common.role`, `common.read` and `common.write`, plus `unit`, `min`, `max` and `states` where they apply.
+- Use the most specific [state role](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/stateroles.md), never the generic `state` when a specific role exists. `value.*`, `indicator.*` and `sensor.*` are read-only (`write: false`); `level.*` and `switch.*` are writable; `button` is write-only (`read: false`).
+- `ack`: values from the device or service are written with `ack: true`. A change with `ack: false` is a command from the user or a script: react only to it, send the command, then write the confirmed value with `ack: true`. Never write commands with `ack: true`.
+- Write a state only when its value changed, e.g. with `setStateChangedAsync()`.
+- Keep `info.connection` (role `indicator.connected`, in `instanceObjects`) up to date.
+- Delete the adapter's own objects that no longer exist on the device or service (`delObjectAsync(id, { recursive: true })`).
+- See the [object schema](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/objectsschema.md) for all object types and their properties.
+
+### Adapter code
+
+- Talk to ioBroker only through the adapter object of `@iobroker/adapter-core`: no direct access to the databases or to the files of the ioBroker installation.
+- `onUnload(callback)` must stop all timers, close all connections, sockets and servers, and call `callback()` in every case (`try`/`finally`). It must finish quickly.
+- Timers: use `this.setTimeout()`, `this.setInterval()`, `this.clearTimeout()` and `this.clearInterval()` instead of the global functions.
+- Never call `process.exit()`, use `this.terminate()`.
+- Use `async`/`await`. No synchronous file or network I/O while the adapter runs. Handle every rejected promise: unhandled rejections crash the adapter.
+- Logging: `info` only for important events (start, connected, disconnected), details with `debug`. An error message says what failed and what the user can do. Never log passwords or tokens, not even with `debug`. Do not repeat the same error in every polling cycle.
+- Polling: never more often than the data changes, the interval comes from the config with a sensible minimum. Schedule the next poll with `this.setTimeout()` after the current one has finished, so requests cannot pile up. Back off on errors and respect the rate limits of the API.
+- HTTP requests: new code uses the built-in `fetch()`. Never use the deprecated `request` package.
+- Files: store data in `utils.getAbsoluteInstanceDataDir(this)` or in the ioBroker file storage (`this.writeFileAsync()`). Never write into the adapter's own directory, it is replaced on every update.
+- Messages (`common.messagebox`): answer with `this.sendTo(obj.from, obj.command, result, obj.callback)` and keep the [`help` message for AI agents](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterhelp.md) (`lib/help.js`) up to date.
+
+### Dependencies
+
+- Keep dependencies few and maintained, prefer Node.js built-ins. Runtime packages go into `dependencies`, everything else into `devDependencies`.
+- Add packages with `npm install <package>` so `package-lock.json` stays in sync, and commit both files.
+- Do not upgrade major versions of `@iobroker/*` packages, TypeScript or ESLint as a side effect of another task.
+
+### README
+
+- `README.md` is in English: what the adapter does, which devices or services it supports, the configuration and the most important states. Do not explain how to install from npm or GitHub; users install adapters through admin.
+- Keep `## Changelog` and `## License` as the last sections.
+
+### Typical mistakes of AI agents in ioBroker adapters
+
+- Writing `io-package.json`, the CI workflow or the ESLint configuration from memory instead of keeping the existing files.
+- `role: 'state'` everywhere, states without `type`, `read` or `write`, states created below other states, missing parent objects.
+- Ignoring `ack`, or writing commands with `ack: true`.
+- `setObject()` on every start, which deletes the user's settings of the object.
+- Global `setTimeout()`/`setInterval()` that keep running after the adapter stopped, `process.exit()`.
+- Passwords in plain text in `native` or in the log.
+- A settings page in HTML when jsonConfig is used, languages hard-coded in the UI.
+- Logging every polling cycle with `info`.
+- A missing or outdated `info.connection`.
+- Unsanitized object IDs from external data.
+- Inventing APIs of js-controller, admin or `@iobroker/*` packages instead of looking them up.
+
+### References
+
+- Adapter development: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterdev.md
+- Best practices: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/bestpractices.md
+- State roles: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/stateroles.md
+- Object schema: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/objectsschema.md
+- jsonConfig: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterjsonconfig.md
+- `help` message for AI agents: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterhelp.md
+- Review checklist for new adapters: https://github.com/ioBroker/ioBroker.repositories/blob/master/REVIEW_CHECKLIST.md
+- Repository checker: https://github.com/ioBroker/ioBroker.repochecker
+- Testing: https://github.com/ioBroker/testing
+- Dev server: https://github.com/ioBroker/dev-server
+- Release script: https://github.com/AlCalzone/release-script
 
 ## Git and PRs
 
