@@ -15,7 +15,7 @@
 					"lg": 4,
 					"xl": 4,
 					"items": {
-						"influxCredential": {
+						"influxCredentialId": {
 							"type": "credential",
 							"label": "influxCredentialLabel",
 							"help": "influxCredentialHelp",
@@ -30,7 +30,7 @@
 							"type": "text",
 							"label": "InfluxDB URL",
 							"help": "influxUrlHelp",
-							"disabled": "!!data.influxCredential",
+							"disabled": "!!data.influxCredentialId",
 							"newLine": true,
 							"xs": 12,
 							"sm": 8,
@@ -73,7 +73,7 @@
 						"influxToken": {
 							"type": "password",
 							"label": "Token",
-							"disabled": "!!data.influxCredential",
+							"disabled": "!!data.influxCredentialId",
 							"newLine": true,
 							"xs": 12,
 							"sm": 12,
