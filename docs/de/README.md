@@ -40,6 +40,8 @@ URL und Token werden zentral in *System-Einstellungen → Zugangsdaten* gespeich
 
 Die Felder URL und Token sind dann gesperrt. Zugangsdaten der Form *Schlüssel* werden nicht unterstützt. Werden die Zugangsdaten im Admin geändert, startet der Adapter neu.
 
+In der Instanz wird nur die Auswahl gespeichert (Verweis auf die Zugangsdaten), nicht URL oder Token selbst. Die Auswahl ist deshalb auch in Backups enthalten und bleibt bei einem Update aus Versionen bis 2.3.x erhalten.
+
 ### Felder
 
 | Feld | Beschreibung |
@@ -655,7 +657,7 @@ Für jeden Anbieter gibt es eine **Instanz**-Dropdown-Liste. Verfügbare Adapter
 
 Backups werden lokal auf diesem ioBroker-Host gespeichert. Standardmäßig im Datenverzeichnis dieser Instanz - über das Feld "Backup-Verzeichnis" kann aber auch ein individueller Speicherort (z. B. ein anderes Laufwerk oder ein eingebundenes Netzlaufwerk) gewählt werden. Über das Feld "Letzte N Backups behalten" wird gesteuert, wie viele der neuesten Backups automatisch behalten werden - ältere werden beim Erstellen eines neuen Backups gelöscht. Beim Wiederherstellen eines Backups startet die Instanz automatisch neu, damit die wiederhergestellte Konfiguration wirksam wird.
 
-> **Hinweis:** Der InfluxDB-Token ist eine geschützte/verschlüsselte Einstellung und wird nie in diesen Backups gespeichert. Nach einer Wiederherstellung muss er im Reiter **InfluxDB** einmalig manuell neu eingegeben werden.
+> **Hinweis:** Der InfluxDB-Token ist eine geschützte/verschlüsselte Einstellung und wird nie in diesen Backups gespeichert. Nach einer Wiederherstellung muss er im Reiter **InfluxDB** einmalig manuell neu eingegeben werden. Bei Möglichkeit B (ioBroker-Zugangsdaten) entfällt das: Die Auswahl der Zugangsdaten ist im Backup enthalten, URL und Token liegen zentral im Admin.
 
 ### WebDAV-Speicher
 

@@ -40,6 +40,8 @@ URL and token are stored centrally in *System settings → Credentials* and sele
 
 The URL and token fields are then locked. Credentials of the form *Key* are not supported. If the credential is changed in the Admin, the adapter restarts.
 
+The instance only stores the selection (a reference to the credential), not the URL or token themselves. The selection is therefore part of backups and is kept when updating from versions up to 2.3.x.
+
 ### Fields
 
 | Field | Description |
@@ -653,7 +655,7 @@ The **Backup** tab in the adapter configuration lets you create, upload, restore
 
 Backups are stored locally on this ioBroker host. By default they are placed under this instance's own data directory, but you can choose a custom storage location (e.g. a different disk or a mounted network share) via the "Backup directory" field. Use the "Keep last N backups" field to control how many of the most recent backups are kept automatically; older ones are deleted whenever a new backup is created. Restoring a backup restarts the instance automatically so the restored configuration takes effect.
 
-> **Note:** The InfluxDB token is a protected/encrypted setting and is never included in these backups. After a restore it has to be entered again manually on the **InfluxDB** tab.
+> **Note:** The InfluxDB token is a protected/encrypted setting and is never included in these backups. After a restore it has to be entered again manually on the **InfluxDB** tab. With option B (ioBroker credential) this is not needed: the credential selection is part of the backup, URL and token are kept centrally in the Admin.
 
 ### WebDAV storage
 
