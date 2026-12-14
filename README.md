@@ -66,6 +66,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (patricknitsch) The selected central credential for InfluxDB is stored encrypted and is not part of backups (refers to #303)
 * (patricknitsch) Admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state ("Used in"): sources of sensors and inputs of the formula engine, a click opens the matching settings tab
 * (patricknitsch) InfluxDB connection errors, sensors without updates, implausible values and missing JSON fields are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
 

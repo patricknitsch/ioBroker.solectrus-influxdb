@@ -1253,10 +1253,12 @@
     "systemNotifyEnabled": true
   },
   "encryptedNative": [
+    "influxCredential",
     "influxToken",
     "webdavPassword"
   ],
   "protectedNative": [
+    "influxCredential",
     "influxToken",
     "webdavPassword"
   ],
