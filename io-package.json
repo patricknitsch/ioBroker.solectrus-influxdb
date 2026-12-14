@@ -344,7 +344,7 @@
   "native": {
     "influxUrl": "http://localhost",
     "influxPort": 8086,
-    "influxCredential": "",
+    "influxCredentialId": "",
     "influxOrg": "solectrus",
     "influxBucket": "solectrus",
     "influxInterval": 5,

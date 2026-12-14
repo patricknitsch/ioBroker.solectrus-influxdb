@@ -31,6 +31,7 @@ const {
 	ensureDefaultSensorsAndTitles,
 	migrateLegacyForecastConfig,
 	migrateInfluxPortConfig,
+	migrateInfluxCredentialIdConfig,
 } = require('./lib/objectManager');
 const {
 	prepareSensors,
@@ -164,6 +165,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 		}
 
 		await migrateInfluxPortConfig(this);
+		await migrateInfluxCredentialIdConfig(this);
 		await this.applyAndWatchInfluxCredential();
 
 		if (!validateInfluxConfig(this)) {
@@ -600,7 +602,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 		try {
 			this.unsubscribeInfluxCredential = await Credentials.subscribeCredentials(
 				this,
-				this.config.influxCredential.trim(),
+				this.config.influxCredentialId.trim(),
 				(id, info) => {
 					const values = info ? getCredentialInfluxValues(info.values) : null;
 					if (values && values.url === applied.url && values.token === applied.token) {
