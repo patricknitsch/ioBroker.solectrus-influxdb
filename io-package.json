@@ -145,8 +145,10 @@
     "messagebox": true,
     "supportedMessages": {
       "help": true,
+      "health": true,
       "stateUsages": true
     },
+    "stateUsagesCollector": "lib/stateUsagesCollector.js",
     "connectionType": "local",
     "dataSource": "push",
     "adminUI": {

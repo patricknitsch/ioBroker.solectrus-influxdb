@@ -99,7 +99,8 @@ rm -rf admin/custom && npx tsx tasks.ts --3-copy && rm -rf src-admin/build
 | `lib/data-solectrus/` | formula engine (tick runner, evaluator, state machine) |
 | `lib/backupManager.js` | backups of the instance config |
 | `lib/help.js` | answer to the message `help` for agents (MCP) |
-| `lib/stateUsages.js` | answer to `getStateUsages` (admin "Used in" column, js-controller 8) |
+| `lib/health.js` | answer to `getHealth` (admin system health): conditions only the adapter knows, from `getHealthStatus()` in `main.js` |
+| `lib/stateUsages.js`, `lib/stateUsagesCollector.js` | answer to `getStateUsages` (admin "Used in" column, js-controller 8) and the collector js-controller starts while the instance is stopped (`common.stateUsagesCollector`) |
 | `lib/systemNotification.js` | notifications of the ioBroker notification system (scope in `io-package.json` → `notifications`) |
 | `src-admin/src/` | admin UI components (TSX) |
 | `io-package.json` | adapter metadata, default config, default sensors |

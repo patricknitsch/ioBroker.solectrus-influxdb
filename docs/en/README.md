@@ -18,6 +18,7 @@
 14. [Notifications](#14-notifications)
 15. [Backup](#15-backup)
 16. [MCP and agent help](#16-mcp-and-agent-help)
+17. [System health of admin](#17-system-health-of-admin)
 
 ---
 
@@ -170,8 +171,9 @@ From **admin 8.3.28 with js-controller 8** the objects tab shows where a state i
 |---|---|---|
 | `Sensors › group › sensor name` | reads, triggers on change | tab **Sensors** |
 | `Data-SOLECTRUS › group › item › Source` or `› Inputs / formula` (inputs, `s()`/`v()`/`jp()` of formulas and state-machine rules) | reads | tab **Data Values** |
+| `Notifications › Synology Chat` (the `message` state of the chosen channel) | writes | tab **Notifications** |
 
-Disabled sensors and items are shown greyed out. Formula items appear only while the formula engine is enabled.
+Disabled sensors and items are shown greyed out, the Synology Chat state while notifications are switched off. Formula items appear only while the formula engine is enabled. The list is also shown while the instance is stopped: js-controller then reads it from the settings (`lib/stateUsagesCollector.js`).
 
 ### Collect & Flush Architecture
 
@@ -548,7 +550,7 @@ Computed values appear under `solectrus-influxdb.X.ds.*` with per-item diagnosti
 
 ### Buffer behavior
 
-- Values are persistently buffered to disk (`buffer.json`)
+- Values are persistently buffered to disk (`buffer.json` in the data directory of the instance, e.g. `iobroker-data/solectrus-influxdb.0/`, so it survives adapter updates)
 - Maximum buffer size: 100,000 points
 - Flushing only occurs when an **active InfluxDB connection** is confirmed (`ensureInflux()` checks before every flush)
 - On InfluxDB outage, retry intervals increase exponentially (up to 5 minutes)
@@ -653,7 +655,7 @@ The **Backup** tab in the adapter configuration lets you create, upload, restore
 - Data-SOLECTRUS items (calculations/formulas) and their folders
 - All object folders/channels/states created by this instance
 
-Backups are stored locally on this ioBroker host. By default they are placed under this instance's own data directory, but you can choose a custom storage location (e.g. a different disk or a mounted network share) via the "Backup directory" field. Use the "Keep last N backups" field to control how many of the most recent backups are kept automatically; older ones are deleted whenever a new backup is created. Restoring a backup restarts the instance automatically so the restored configuration takes effect.
+Backups are stored locally on this ioBroker host. By default they are placed in the folder `backups` of this instance's data directory (e.g. `iobroker-data/solectrus-influxdb.0/backups/`), which adapter updates keep; a relative path is resolved against the data directory. You can choose a custom storage location (e.g. a different disk or a mounted network share) via the "Backup directory" field. Use the "Keep last N backups" field to control how many of the most recent backups are kept automatically; older ones are deleted whenever a new backup is created. Restoring a backup restarts the instance automatically so the restored configuration takes effect.
 
 > **Note:** The InfluxDB token is a protected/encrypted setting and is never included in these backups. After a restore it has to be entered again manually on the **InfluxDB** tab. With option B (ioBroker credential) this is not needed: the credential selection is part of the backup, URL and token are kept centrally in the Admin.
 
@@ -687,4 +689,28 @@ sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
 The answer contains the text `help` and the list `commands`: `{ command: 'help', write: false }`,
 `{ command: 'getStateUsages', write: false }` (the states the adapter reads, see [Usage in the objects tab](#usage-in-the-objects-tab)) and, with the
 formula engine enabled, `{ command: 'evalFormulaPreview', write: false }`. This command computes a formula once
-with given values (`{ expr, vars }`) and changes nothing.
+with given values (`{ expr, vars }`) and changes nothing. `{ command: 'getHealth', write: false }` gives the findings
+of the [system health](#17-system-health-of-admin). The backup commands of the Backup tab (`bkp*`) are listed with
+`write: true` where they change backups or the configuration. Unknown commands are answered with `{ error }`.
+
+---
+
+## 17. System health of admin
+
+Admin shows on its page **System health** what is wrong in the installation. Besides its own checks (instance
+running, `info.connection`, …) it asks the adapter (message `getHealth`, `common.supportedMessages.health`) for
+conditions only the adapter knows. A finding is shown as long as the condition is true:
+
+| Finding | Severity | When |
+|---|---|---|
+| InfluxDB settings incomplete | error | URL, token, organisation or bucket is missing, nothing is written |
+| InfluxDB rejects the token | error | InfluxDB answers HTTP 401/403 (wrong token or no write permission for the bucket) |
+| InfluxDB bucket not found | error | InfluxDB answers HTTP 404 (organisation or bucket does not exist) |
+| No sensor enabled | warning | no sensor is enabled |
+| Values waiting for InfluxDB | warning / error | the buffer holds half of its 100 000 points / is full and drops the oldest values |
+| Sensors with implausible values | warning | the last value of a sensor was above its maximum (per sensor) |
+| Sensors without current values | warning | the source or formula inputs of a sensor were not updated within its alive timeout (per sensor) |
+| Formulas that cannot be computed | warning | the last computation of a formula item failed (per item) |
+
+A lost connection to InfluxDB alone is not reported here: admin sees it in `info.connection`. The texts are in
+English and German.
