@@ -5,7 +5,6 @@
  */
 
 const utils = require('@iobroker/adapter-core');
-const path = require('node:path');
 
 /* ---------- lib modules ---------- */
 const { createDsProxy } = require('./lib/dsProxy');
@@ -16,14 +15,7 @@ const {
 	getCollectIntervalMs,
 	hasEnabledSensors,
 } = require('./lib/helpers');
-const {
-	BUFFER_FILE,
-	loadBuffer,
-	prepareBufferFile,
-	saveBuffer,
-	updateBufferStates,
-	clearBuffer,
-} = require('./lib/bufferManager');
+const { loadBuffer, prepareBufferFile, saveBuffer, updateBufferStates, clearBuffer } = require('./lib/bufferManager');
 const Credentials = require('@iobroker/adapter-core/credentials');
 const {
 	validateInfluxConfig,
@@ -175,7 +167,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 
 		await checkAdminVersionCompatibility(this);
 
-		prepareBufferFile(this, this.instanceDataDir, path.join(this.adapterDir, BUFFER_FILE));
+		prepareBufferFile(this, this.instanceDataDir);
 		loadBuffer(this);
 		updateBufferStates(this);
 
