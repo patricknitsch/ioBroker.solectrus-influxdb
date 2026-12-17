@@ -66,6 +66,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (patricknitsch) Values waiting for InfluxDB are kept in the data directory of the instance, so an adapter update no longer loses them; an existing buffer is taken over on start
 * (patricknitsch) Admin "System health" shows what is wrong in the instance: incomplete or rejected InfluxDB settings, no enabled sensor, a filling buffer, implausible values, stale sources and failing formulas
 * (patricknitsch) Admin "Used in" also lists the Synology Chat state of the notifications and works while the instance is stopped
 

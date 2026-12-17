@@ -550,7 +550,7 @@ Computed values appear under `solectrus-influxdb.X.ds.*` with per-item diagnosti
 
 ### Buffer behavior
 
-- Values are persistently buffered to disk (`buffer.json`)
+- Values are persistently buffered to disk (`buffer.json` in the data directory of the instance, e.g. `iobroker-data/solectrus-influxdb.0/`, so it survives adapter updates; a buffer of version 2.4.0 or older is moved there once on start)
 - Maximum buffer size: 100,000 points
 - Flushing only occurs when an **active InfluxDB connection** is confirmed (`ensureInflux()` checks before every flush)
 - On InfluxDB outage, retry intervals increase exponentially (up to 5 minutes)

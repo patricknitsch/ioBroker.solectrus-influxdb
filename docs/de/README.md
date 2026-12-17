@@ -550,7 +550,7 @@ Berechnete Werte erscheinen unter `solectrus-influxdb.X.ds.*` mit Diagnose-State
 
 ### Buffer-Verhalten
 
-- Werte werden persistent auf die Festplatte gepuffert (`buffer.json`)
+- Werte werden persistent auf die Festplatte gepuffert (`buffer.json` im Datenverzeichnis der Instanz, z. B. `iobroker-data/solectrus-influxdb.0/`, damit er Adapter-Updates übersteht; ein Puffer von Version 2.4.0 oder älter wird beim Start einmal dorthin verschoben)
 - Maximale Buffer-Größe: 100.000 Punkte
 - Der Flush erfolgt **nur bei bestehender InfluxDB-Verbindung** (`ensureInflux()` prüft vor jedem Flush)
 - Bei InfluxDB-Ausfall steigen die Wiederholungsintervalle exponentiell (bis 5 Minuten)

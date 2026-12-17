@@ -16,7 +16,14 @@ const {
 	getCollectIntervalMs,
 	hasEnabledSensors,
 } = require('./lib/helpers');
-const { loadBuffer, saveBuffer, updateBufferStates, clearBuffer } = require('./lib/bufferManager');
+const {
+	BUFFER_FILE,
+	loadBuffer,
+	prepareBufferFile,
+	saveBuffer,
+	updateBufferStates,
+	clearBuffer,
+} = require('./lib/bufferManager');
 const Credentials = require('@iobroker/adapter-core/credentials');
 const {
 	validateInfluxConfig,
@@ -125,7 +132,8 @@ class SolectrusInfluxdb extends utils.Adapter {
 		this.systemLanguage = 'en';
 
 		/* ---------- Persistence ---------- */
-		this.bufferFile = path.join(this.adapterDir, 'buffer.json');
+		// set in onReady: buffer.json in the instance data directory
+		this.bufferFile = '';
 		this.maxBufferSize = 100_000;
 
 		/* ---------- Health (answer to getHealth, lib/health.js) ---------- */
@@ -164,6 +172,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 
 		await checkAdminVersionCompatibility(this);
 
+		prepareBufferFile(this, utils.getAbsoluteInstanceDataDir(this), path.join(this.adapterDir, BUFFER_FILE));
 		loadBuffer(this);
 		updateBufferStates(this);
 
