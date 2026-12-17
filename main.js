@@ -134,6 +134,8 @@ class SolectrusInfluxdb extends utils.Adapter {
 		/* ---------- Persistence ---------- */
 		// set in onReady: buffer.json in the instance data directory
 		this.bufferFile = '';
+		// set in onReady: data directory of the instance (buffer, backups), kept on adapter updates
+		this.instanceDataDir = '';
 		this.maxBufferSize = 100_000;
 
 		/* ---------- Health (answer to getHealth, lib/health.js) ---------- */
@@ -157,6 +159,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 	 * ===================================================== */
 
 	async onReady() {
+		this.instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
 		await retryOnConnectionError(
 			this,
 			async () => {
@@ -172,7 +175,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 
 		await checkAdminVersionCompatibility(this);
 
-		prepareBufferFile(this, utils.getAbsoluteInstanceDataDir(this), path.join(this.adapterDir, BUFFER_FILE));
+		prepareBufferFile(this, this.instanceDataDir, path.join(this.adapterDir, BUFFER_FILE));
 		loadBuffer(this);
 		updateBufferStates(this);
 

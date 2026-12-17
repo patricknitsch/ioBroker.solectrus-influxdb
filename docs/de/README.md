@@ -550,7 +550,7 @@ Berechnete Werte erscheinen unter `solectrus-influxdb.X.ds.*` mit Diagnose-State
 
 ### Buffer-Verhalten
 
-- Werte werden persistent auf die Festplatte gepuffert (`buffer.json` im Datenverzeichnis der Instanz, z. B. `iobroker-data/solectrus-influxdb.0/`, damit er Adapter-Updates übersteht; ein Puffer von Version 2.4.0 oder älter wird beim Start einmal dorthin verschoben)
+- Werte werden persistent auf die Festplatte gepuffert (`buffer.json` im Datenverzeichnis der Instanz, z. B. `iobroker-data/solectrus-influxdb.0/`, damit er Adapter-Updates übersteht)
 - Maximale Buffer-Größe: 100.000 Punkte
 - Der Flush erfolgt **nur bei bestehender InfluxDB-Verbindung** (`ensureInflux()` prüft vor jedem Flush)
 - Bei InfluxDB-Ausfall steigen die Wiederholungsintervalle exponentiell (bis 5 Minuten)
@@ -657,7 +657,7 @@ Für jeden Anbieter gibt es eine **Instanz**-Dropdown-Liste. Verfügbare Adapter
 - Data-SOLECTRUS-Einträge (Berechnungen/Formeln) mit ihren Ordnern
 - Alle von dieser Instanz angelegten Ordner/Kanäle/Datenpunkte
 
-Backups werden lokal auf diesem ioBroker-Host gespeichert. Standardmäßig im Datenverzeichnis dieser Instanz - über das Feld "Backup-Verzeichnis" kann aber auch ein individueller Speicherort (z. B. ein anderes Laufwerk oder ein eingebundenes Netzlaufwerk) gewählt werden. Über das Feld "Letzte N Backups behalten" wird gesteuert, wie viele der neuesten Backups automatisch behalten werden - ältere werden beim Erstellen eines neuen Backups gelöscht. Beim Wiederherstellen eines Backups startet die Instanz automatisch neu, damit die wiederhergestellte Konfiguration wirksam wird.
+Backups werden lokal auf diesem ioBroker-Host gespeichert. Standardmäßig im Ordner `backups` des Datenverzeichnisses dieser Instanz (z. B. `iobroker-data/solectrus-influxdb.0/backups/`), den Adapter-Updates nicht anfassen; ein relativer Pfad bezieht sich auf das Datenverzeichnis. Über das Feld "Backup-Verzeichnis" kann aber auch ein individueller Speicherort (z. B. ein anderes Laufwerk oder ein eingebundenes Netzlaufwerk) gewählt werden. Über das Feld "Letzte N Backups behalten" wird gesteuert, wie viele der neuesten Backups automatisch behalten werden - ältere werden beim Erstellen eines neuen Backups gelöscht. Beim Wiederherstellen eines Backups startet die Instanz automatisch neu, damit die wiederhergestellte Konfiguration wirksam wird.
 
 > **Hinweis:** Der InfluxDB-Token ist eine geschützte/verschlüsselte Einstellung und wird nie in diesen Backups gespeichert. Nach einer Wiederherstellung muss er im Reiter **InfluxDB** einmalig manuell neu eingegeben werden. Bei Möglichkeit B (ioBroker-Zugangsdaten) entfällt das: Die Auswahl der Zugangsdaten ist im Backup enthalten, URL und Token liegen zentral im Admin.
 

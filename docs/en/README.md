@@ -550,7 +550,7 @@ Computed values appear under `solectrus-influxdb.X.ds.*` with per-item diagnosti
 
 ### Buffer behavior
 
-- Values are persistently buffered to disk (`buffer.json` in the data directory of the instance, e.g. `iobroker-data/solectrus-influxdb.0/`, so it survives adapter updates; a buffer of version 2.4.0 or older is moved there once on start)
+- Values are persistently buffered to disk (`buffer.json` in the data directory of the instance, e.g. `iobroker-data/solectrus-influxdb.0/`, so it survives adapter updates)
 - Maximum buffer size: 100,000 points
 - Flushing only occurs when an **active InfluxDB connection** is confirmed (`ensureInflux()` checks before every flush)
 - On InfluxDB outage, retry intervals increase exponentially (up to 5 minutes)
@@ -655,7 +655,7 @@ The **Backup** tab in the adapter configuration lets you create, upload, restore
 - Data-SOLECTRUS items (calculations/formulas) and their folders
 - All object folders/channels/states created by this instance
 
-Backups are stored locally on this ioBroker host. By default they are placed under this instance's own data directory, but you can choose a custom storage location (e.g. a different disk or a mounted network share) via the "Backup directory" field. Use the "Keep last N backups" field to control how many of the most recent backups are kept automatically; older ones are deleted whenever a new backup is created. Restoring a backup restarts the instance automatically so the restored configuration takes effect.
+Backups are stored locally on this ioBroker host. By default they are placed in the folder `backups` of this instance's data directory (e.g. `iobroker-data/solectrus-influxdb.0/backups/`), which adapter updates keep; a relative path is resolved against the data directory. You can choose a custom storage location (e.g. a different disk or a mounted network share) via the "Backup directory" field. Use the "Keep last N backups" field to control how many of the most recent backups are kept automatically; older ones are deleted whenever a new backup is created. Restoring a backup restarts the instance automatically so the restored configuration takes effect.
 
 > **Note:** The InfluxDB token is a protected/encrypted setting and is never included in these backups. After a restore it has to be entered again manually on the **InfluxDB** tab. With option B (ioBroker credential) this is not needed: the credential selection is part of the backup, URL and token are kept centrally in the Admin.
 
