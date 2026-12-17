@@ -65,7 +65,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.5.0 (2026-12-17)
 * (patricknitsch) Backups without their own directory are kept in the data directory of the instance (as the settings say), so an adapter update no longer deletes them. Backups made with older versions in the adapter directory are lost with this update: download them on the Backup tab beforehand if you need them
 * (patricknitsch) Values waiting for InfluxDB are kept in the data directory of the instance, so an adapter update no longer loses them
 * (patricknitsch) Admin "System health" shows what is wrong in the instance: incomplete or rejected InfluxDB settings, no enabled sensor, a filling buffer, implausible values, stale sources and failing formulas
@@ -87,11 +87,6 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 ### 2.3.1 (2026-11-19)
 * (patricknitsch) Adjustable delay for the InfluxDB connection failure notification: short outages no longer send a failure and a restored message (refers to #259)
 * (patricknitsch) Update Dependencies
-
-### 2.3.0 (2026-10-21)
-* **ADAPTER MEETS ioBroker SECRETS**
-* (patricknitsch) ioBroker secrets (credentials of the Admin settings, Admin 8 and newer) can now be used for the InfluxDB connection: a credential "Login & password" provides URL (login) and token (password)
-* (patricknitsch) The InfluxDB port now has its own field (default 8086); existing settings are taken over automatically
 
 **Older changelog entries can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).**
 
