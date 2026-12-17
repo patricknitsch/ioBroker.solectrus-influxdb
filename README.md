@@ -65,6 +65,10 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (patricknitsch) Admin "System health" shows what is wrong in the instance: incomplete or rejected InfluxDB settings, no enabled sensor, a filling buffer, implausible values, stale sources and failing formulas
+* (patricknitsch) Admin "Used in" also lists the Synology Chat state of the notifications and works while the instance is stopped
+
 ### 2.4.0 (2026-12-14)
 * (patricknitsch) Updated the development guidelines for AI agents
 * (patricknitsch) Internal rename of the setting for the selected InfluxDB credential; the existing selection is taken over automatically (refers to #303)

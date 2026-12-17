@@ -48,6 +48,7 @@ const dsItemManager = require('./lib/data-solectrus/services/itemManager');
 const dsTickRunner = require('./lib/data-solectrus/services/tickRunner');
 const { getAdapterHelp } = require('./lib/help');
 const stateUsages = require('./lib/stateUsages');
+const health = require('./lib/health');
 
 const BACKUP_COMMANDS = new Set([
 	'bkpList',
@@ -127,6 +128,16 @@ class SolectrusInfluxdb extends utils.Adapter {
 		this.bufferFile = path.join(this.adapterDir, 'buffer.json');
 		this.maxBufferSize = 100_000;
 
+		/* ---------- Health (answer to getHealth, lib/health.js) ---------- */
+		// Problems of the start that stop the adapter from writing
+		this.startProblems = { influxConfigIncomplete: false, noSensorEnabled: false };
+		// HTTP status of the last failed write to InfluxDB, 0 after a successful one
+		this.influxHttpStatus = 0;
+		// Sensor state id -> { name, value, max } while its last value was above its maximum
+		this.implausibleSensors = new Map();
+		// Sensors and formula items without current values, from the last collect
+		this.staleSensors = [];
+
 		this.on('ready', this.onReady.bind(this));
 		this.on('unload', this.onUnload.bind(this));
 		this.on('stateChange', this.onStateChange.bind(this));
@@ -169,6 +180,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 		await this.applyAndWatchInfluxCredential();
 
 		if (!validateInfluxConfig(this)) {
+			this.startProblems.influxConfigIncomplete = true;
 			this.log.error('InfluxDB configuration incomplete');
 			this.setState('info.lastError', 'InfluxDB configuration incomplete (URL/Token/Org/Bucket missing)', true);
 			return;
@@ -196,6 +208,7 @@ class SolectrusInfluxdb extends utils.Adapter {
 		await ensureDefaultSensorsAndTitles(this);
 
 		if (!hasEnabledSensors(this)) {
+			this.startProblems.noSensorEnabled = true;
 			const msg = 'No sensor is enabled. Please activate at least one sensor in the adapter configuration.';
 			this.log.warn(msg);
 			this.setState('info.lastError', msg, true);
@@ -372,6 +385,34 @@ class SolectrusInfluxdb extends utils.Adapter {
 		}
 	}
 
+	/**
+	 * What the answer to getHealth reports: problems of the start, the last write to InfluxDB, the buffer, the
+	 * sensors and the formula items.
+	 *
+	 * @returns {Parameters<typeof health.collectHealth>[0]} status
+	 */
+	getHealthStatus() {
+		const failingFormulas = [];
+		const ds = this.dsProxy;
+		if (ds) {
+			for (const [id, count] of ds.consecutiveErrorCounts) {
+				const compiled = ds.compiledItems.get(id);
+				if (count > 0 && compiled) {
+					failingFormulas.push({ name: String((compiled.item && compiled.item.name) || id), id });
+				}
+			}
+		}
+		return {
+			...this.startProblems,
+			influxHttpStatus: this.influxHttpStatus,
+			buffer: this.buffer.length,
+			bufferMax: this.maxBufferSize,
+			stale: this.staleSensors,
+			implausible: [...this.implausibleSensors.values()],
+			failingFormulas,
+		};
+	}
+
 	/* =====================================================
 	 * MESSAGE (formula preview for Data-SOLECTRUS, backup tab)
 	 * ===================================================== */
@@ -390,6 +431,14 @@ class SolectrusInfluxdb extends utils.Adapter {
 				return;
 			}
 
+			if (obj.command === health.COMMAND) {
+				// system health of admin (common.supportedMessages.health): conditions only the adapter knows
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, health.collectHealth(this.getHealthStatus()), obj.callback);
+				}
+				return;
+			}
+
 			if (obj.command === stateUsages.COMMAND) {
 				// admin >= 8.3.28 / js-controller 8: objects tab "Used in" (common.supportedMessages.stateUsages)
 				if (obj.callback) {
@@ -404,6 +453,9 @@ class SolectrusInfluxdb extends utils.Adapter {
 			}
 
 			if (obj.command !== 'evalFormulaPreview') {
+				if (obj.callback) {
+					this.sendTo(obj.from, obj.command, { error: `Unknown command: ${obj.command}` }, obj.callback);
+				}
 				return;
 			}
 			if (!this.dsProxy) {
