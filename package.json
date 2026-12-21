@@ -44,7 +44,7 @@
     "@tsconfig/node22": "^22.0.8",
     "@types/iobroker": "npm:@iobroker/types@^7.1.0",
     "@types/node": "^22.20.8",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   },
   "main": "main.js",
