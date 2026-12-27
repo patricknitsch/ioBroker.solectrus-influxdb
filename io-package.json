@@ -156,12 +156,12 @@
     },
     "dependencies": [
       {
-        "js-controller": ">=7.0.7"
+        "js-controller": ">=8.0.2"
       }
     ],
     "globalDependencies": [
       {
-        "admin": ">=8.0.0"
+        "admin": ">=8.4.0"
       }
     ],
     "adminTab": {
