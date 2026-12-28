@@ -66,6 +66,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (patricknitsch) The Sensors, Data Values and Backup tabs of the settings were rebuilt with the current ioBroker admin libraries
 * (patricknitsch) The build of the settings page uses TypeScript 7 as well, no change for users
 * (patricknitsch) The development tools were updated (TypeScript 7), no change for users
 * (patricknitsch) The automatic tests before every release now include the unit tests on Linux, Windows and macOS
