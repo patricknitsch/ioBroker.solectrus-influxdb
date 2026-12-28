@@ -20,6 +20,9 @@ interface SensorEntry {
 	jsonTsField?: string;
 	jsonValField?: string;
 	jsonInfluxType?: string;
+	group?: string;
+	writeOnChange?: boolean;
+	aliveTimeoutMinutes?: number;
 	_title?: string;
 }
 
@@ -46,6 +49,11 @@ interface DsItemEntry {
 	measurement: string;
 	field: string;
 	type: string;
+	group?: string;
+	mode?: string;
+	targetId?: string;
+	inputs?: Record<string, any>[];
+	rules?: Record<string, any>[];
 	_title?: string;
 }
 
@@ -54,8 +62,15 @@ declare global {
 	namespace ioBroker {
 		interface AdapterConfig extends Omit<_AdapterConfig, 'sensors' | 'forecasts' | 'dsItems'> {
 			sensors: SensorEntry[];
-			forecasts: ForecastEntry[];
+			forecasts?: ForecastEntry[];
 			dsItems: DsItemEntry[];
+			/** Backup tab, only stored when changed */
+			backupDir?: string;
+			backupKeepCount?: number;
+			/** Legacy options, removed by the migrations in lib/objectManager.js */
+			enableForecast?: boolean;
+			influxCredential?: string;
+			_influxPortMigrated?: boolean;
 		}
 	}
 }

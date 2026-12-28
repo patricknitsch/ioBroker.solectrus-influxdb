@@ -39,13 +39,12 @@
     "@iobroker/adapter-dev": "^2.0.0",
     "@iobroker/build-tools": "^4.0.0",
     "@iobroker/dev-server": "^0.9.2",
-    "@iobroker/eslint-config": "^2.3.4",
+    "@iobroker/ox-config": "^0.1.1",
     "@iobroker/testing": "^6.3.6",
     "@tsconfig/node22": "^22.0.8",
     "@types/iobroker": "npm:@iobroker/types@^7.1.0",
     "@types/node": "^22.20.8",
-    "tsx": "^4.23.16",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.16"
   },
   "main": "main.js",
   "files": [
@@ -64,7 +63,8 @@
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:js && npm run test:package",
     "check": "tsc --noEmit -p tsconfig.check.json",
-    "lint": "eslint -c eslint.config.mjs .",
+    "lint": "oxlint && oxfmt --check",
+    "format": "oxfmt",
     "translate": "translate-adapter",
     "build-admin-ui": "tsx tasks.ts",
     "0-clean-admin-ui": "tsx tasks.ts --0-clean",

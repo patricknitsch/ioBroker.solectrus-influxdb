@@ -104,10 +104,17 @@ class SolectrusInfluxdb extends utils.Adapter {
 		this.aliveNotifyAt = new Map();
 		// Maps sensor state id → timestamp (ms) when last max-value-exceeded notification was sent
 		this.maxValueWarnedAt = new Map();
+		// Keys of the problems already shown in the ioBroker notification system
+		/** @type {Set<string> | undefined} */
+		this.systemNotified = undefined;
 
 		/* ---------- JSON sensors ---------- */
 		// Maps sourceState → array of JSON sensor configs (type === 'json')
 		this.jsonSourceMap = {};
+
+		// Preset fields that were missing in the JSON data and already reported
+		/** @type {Set<string> | undefined} */
+		this.warnedMissingJsonFields = undefined;
 
 		/* ---------- Data-SOLECTRUS proxy ---------- */
 		this.dsProxy = null; // initialized in onReady if enabled
