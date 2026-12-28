@@ -4,6 +4,9 @@
 	// https://github.com/tsconfig/bases#node-22-tsconfigjson
 	"extends": "@tsconfig/node22/tsconfig.json",
 	"compilerOptions": {
+		// TypeScript 7 loads no global types on its own: node and the mocha globals (describe, it, …) for the test files
+		"types": ["node", "mocha"],
+
 		// do not compile anything, this file is just to configure type checking
 		"noEmit": true,
 

@@ -33,9 +33,13 @@ Run from the repository root:
 | `npm run test:js` | unit tests (`lib/**/*.test.js`, `main.test.js`, mocha + chai) |
 | `npm run test:package` | `package.json` / `io-package.json` and the i18n files are valid |
 | `npm test` | both of the above |
-| `npm run lint` | ESLint + Prettier (tabs, see `prettier.config.mjs`) |
-| `npm run check` | TypeScript check of the JS code (`checkJs`); errors in `*.test.js` (missing mocha types) are known, others are not allowed |
+| `npm run lint` | Oxlint + Oxfmt (tabs, see `oxfmt.config.mts`; `npm run format` for formatting) |
+| `npm run check` | TypeScript check of the JS code and the tests (`checkJs`), must report no errors |
 | `npm run test:integration` | starts the adapter in a test js-controller (slow, CI runs it) |
+
+- Oxlint, Oxfmt and TypeScript 7 come with `@iobroker/ox-config` (configs: `oxlint.config.mts`, `oxfmt.config.mts`). Don't add `typescript`, ESLint or Prettier as own dependencies. `src-admin/` is a separate project with its own TypeScript.
+- TypeScript 7 reads JSDoc strictly: `{object}` has no properties. Use the types of `lib/types.d.ts` (`SolectrusAdapter`, `SensorConfig`, `ItemConfig`, …) and add new config options of sensors and items to `lib/adapter-config.d.ts`. A constant needs `typeof` (`keyof typeof TEXTS`).
+- Unit tests type their fake adapter with `fakeAdapter({ … })` from `test/fakeAdapter.js`.
 
 Admin UI (`src-admin/`, TypeScript + React): `cd src-admin && npx tsc --noEmit`. Its `npm run lint` is broken (no `eslint.config.mjs` there), so do not rely on it.
 
@@ -104,6 +108,7 @@ rm -rf admin/custom && npx tsx tasks.ts --3-copy && rm -rf src-admin/build
 | `lib/health.js` | answer to `getHealth` (admin system health): conditions only the adapter knows, from `getHealthStatus()` in `main.js` |
 | `lib/stateUsages.js`, `lib/stateUsagesCollector.js` | answer to `getStateUsages` (admin "Used in" column, js-controller 8) and the collector js-controller starts while the instance is stopped (`common.stateUsagesCollector`) |
 | `lib/systemNotification.js` | notifications of the ioBroker notification system (scope in `io-package.json` → `notifications`) |
+| `lib/types.d.ts`, `lib/adapter-config.d.ts` | types for the JSDoc comments: adapter, sensors, formula items, config |
 | `src-admin/src/` | admin UI components (TSX) |
 | `io-package.json` | adapter metadata, default config, default sensors |
 
@@ -161,7 +166,7 @@ ioBroker changes faster than your training data: where this file contradicts wha
 
 - Keep dependencies few and maintained, prefer Node.js built-ins. Runtime packages go into `dependencies`, everything else into `devDependencies`.
 - Add packages with `npm install <package>` so `package-lock.json` stays in sync, and commit both files.
-- Do not upgrade major versions of `@iobroker/*` packages, TypeScript or ESLint as a side effect of another task.
+- Do not upgrade major versions of `@iobroker/*` packages, TypeScript or Oxlint / Oxfmt as a side effect of another task.
 
 ### README
 
@@ -170,7 +175,7 @@ ioBroker changes faster than your training data: where this file contradicts wha
 
 ### Typical mistakes of AI agents in ioBroker adapters
 
-- Writing `io-package.json`, the CI workflow or the ESLint configuration from memory instead of keeping the existing files.
+- Writing `io-package.json`, the CI workflow or the Oxlint configuration from memory instead of keeping the existing files.
 - `role: 'state'` everywhere, states without `type`, `read` or `write`, states created below other states, missing parent objects.
 - Ignoring `ack`, or writing commands with `ack: true`.
 - `setObject()` on every start, which deletes the user's settings of the object.
