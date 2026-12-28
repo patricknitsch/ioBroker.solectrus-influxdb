@@ -41,6 +41,8 @@ Admin UI (`src-admin/`, TypeScript + React): `cd src-admin && npx tsc --noEmit`.
 
 CI (`.github/workflows/test-and-release.yml`) runs check-and-lint and the adapter tests on Node 22/24/26 under Linux, macOS and Windows.
 
+CI runs the unit tests through the script `test:unit` (the name the ioBroker test action looks for; it calls `test:js`). Don't remove it: the action skips missing scripts silently.
+
 New behaviour needs a unit test next to the module (`lib/<module>.test.js`).
 
 ### Definition of done
