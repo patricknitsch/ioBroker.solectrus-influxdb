@@ -71,6 +71,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 * (patricknitsch) The development tools were updated (TypeScript 7), no change for users
 * (patricknitsch) The automatic tests before every release now include the unit tests on Linux, Windows and macOS
 * (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
+* (patricknitsch) Update Dependencies
 
 ### 2.5.0 (2026-12-17)
 * (patricknitsch) Backups without their own directory are kept in the data directory of the instance (as the settings say), so an adapter update no longer deletes them. Backups made with older versions in the adapter directory are lost with this update: download them on the Backup tab beforehand if you need them
