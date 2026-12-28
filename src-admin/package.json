@@ -5,14 +5,12 @@
     "type": "module",
     "scripts": {
         "start": "vite --port 4173",
-        "lint": "eslint -c eslint.config.mjs",
         "build": "tsc && vite build"
     },
     "dependencies": {},
     "devDependencies": {
         "@iobroker/gui-components": "^10.5.1",
         "@iobroker/build-tools": "^4.0.0",
-        "@iobroker/eslint-config": "^2.3.4",
         "@iobroker/json-config": "^10.1.27",
         "@module-federation/runtime": "^2.9.7",
         "@module-federation/vite": "^1.26.2",
@@ -25,6 +23,7 @@
         "@vitejs/plugin-react": "^6.3.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.0",
+        "typescript": "~7.1.2",
         "vite": "^8.4.4",
         "vite-plugin-commonjs": "^0.10.4"
     },
