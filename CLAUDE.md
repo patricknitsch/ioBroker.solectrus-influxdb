@@ -37,11 +37,11 @@ Run from the repository root:
 | `npm run check` | TypeScript check of the JS code and the tests (`checkJs`), must report no errors |
 | `npm run test:integration` | starts the adapter in a test js-controller (slow, CI runs it) |
 
-- Oxlint, Oxfmt and TypeScript 7 come with `@iobroker/ox-config` (configs: `oxlint.config.mts`, `oxfmt.config.mts`). Don't add `typescript`, ESLint or Prettier as own dependencies. `src-admin/` is a separate project with its own TypeScript.
+- Oxlint, Oxfmt and TypeScript 7 come with `@iobroker/ox-config` (configs: `oxlint.config.mts`, `oxfmt.config.mts`). Don't add `typescript`, ESLint or Prettier as own dependencies. `src-admin/` is a separate project with its own `typescript` dependency (keep it on the version of `@iobroker/ox-config`).
 - TypeScript 7 reads JSDoc strictly: `{object}` has no properties. Use the types of `lib/types.d.ts` (`SolectrusAdapter`, `SensorConfig`, `ItemConfig`, …) and add new config options of sensors and items to `lib/adapter-config.d.ts`. A constant needs `typeof` (`keyof typeof TEXTS`).
 - Unit tests type their fake adapter with `fakeAdapter({ … })` from `test/fakeAdapter.js`.
 
-Admin UI (`src-admin/`, TypeScript + React): `cd src-admin && npx tsc --noEmit`. Its `npm run lint` is broken (no `eslint.config.mjs` there), so do not rely on it.
+Admin UI (`src-admin/`, TypeScript + React): `cd src-admin && npx tsc --noEmit`. It has no linter; do not reformat its code in passing.
 
 CI (`.github/workflows/test-and-release.yml`) runs check-and-lint and the adapter tests on Node 22/24/26 under Linux, macOS and Windows.
 
